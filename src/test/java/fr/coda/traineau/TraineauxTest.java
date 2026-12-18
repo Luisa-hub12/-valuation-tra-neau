@@ -35,4 +35,17 @@ public class TraineauxTest {
         assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;ABC-0042-A;Paris;1");
         assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;;Paris;1");
     }
+
+    @Test
+    void regleR3_cadeauxValidesEtInvalides() {
+        assertInstanceOf(Result.Ok.class, Traineau.parserLigne(2, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;1"));
+
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;0");
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;-2");
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;3.5");
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;1e2");
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;douze");
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;");
+        assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;99999999999999");
+    }
 }
