@@ -70,3 +70,25 @@ Le format d'affichage est libre (console, Markdown, JSON). Vérifie ton programm
 ## À rendre
 
 Le lien de ton dépôt, avec : le code, les tests, `README.md`.
+
+---
+
+## Lancer le projet (Java 25 / Maven)
+
+- **Lancer les tests** :
+  ```bash
+  mvn test
+  ```
+- **Lancer le programme** (sur `livraisons.csv` par défaut) :
+  ```bash
+  mvn compile exec:java
+  ```
+- **Lancer le mutation testing (PIT)** :
+  ```bash
+  mvn test-compile org.pitest:pitest-maven:mutationCoverage
+  ```
+
+## Outil d'IA utilisé
+
+- **Antigravity** (voir aussi [UtilisationIA.md](UtilisationIA.md)).
+
