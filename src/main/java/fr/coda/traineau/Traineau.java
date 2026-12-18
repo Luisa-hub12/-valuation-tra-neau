@@ -1,13 +1,10 @@
 package fr.coda.traineau;
 
+import java.nio.charset.Charset;
 import java.util.List;
 
 public class Traineau {
-    public static List<String> readFile(String s) {
-        return null;
-    }
-
-    public static Object genererRapport(List<String> lines) {
+    public static Object genererRapport(List<String> lignes) {
         return null;
     }
 }
