@@ -92,3 +92,16 @@ Le lien de ton dépôt, avec : le code, les tests, `README.md`.
 
 - **Antigravity** (voir aussi [UtilisationIA.md](UtilisationIA.md)).
 
+## Rapport obtenu sur `livraisons.csv`
+
+```text
+=== RAPPORT (livraisons.csv) ===
+1. Livraisons : 4073
+  5 premières : [Livraison[numeroLigne=106, instantUtc=2026-12-24T18:00:00Z, code=SLD-1275-L, ville=Mexico, cadeaux=20], Livraison[numeroLigne=261, instantUtc=2026-12-24T18:00:00Z, code=SLD-8370-R, ville=Denver, cadeaux=33], Livraison[numeroLigne=561, instantUtc=2026-12-24T18:00:00Z, code=SLD-8415-Q, ville=Séoul, cadeaux=14], Livraison[numeroLigne=594, instantUtc=2026-12-24T18:00:00Z, code=SLD-1729-Q, ville=Sydney, cadeaux=1], Livraison[numeroLigne=800, instantUtc=2026-12-24T18:00:00Z, code=SLD-5653-F, ville=Dijon, cadeaux=8]]
+  5 dernières : [Livraison[numeroLigne=1646, instantUtc=2026-12-25T05:59:59Z, code=SLD-1729-Q, ville=Londres, cadeaux=43], Livraison[numeroLigne=2719, instantUtc=2026-12-25T05:59:59Z, code=SLD-0009-G, ville=Dijon, cadeaux=9], Livraison[numeroLigne=2743, instantUtc=2026-12-25T05:59:59Z, code=SLD-2178-V, ville=Rome, cadeaux=3], Livraison[numeroLigne=3474, instantUtc=2026-12-25T05:59:59Z, code=SLD-2169-D, ville=Lisbonne, cadeaux=39], Livraison[numeroLigne=4636, instantUtc=2026-12-25T05:59:59Z, code=SLD-3256-W, ville=Tokyo, cadeaux=3]]
+2. Top 10 villes : [VilleTotal[ville=Paris, totalCadeaux=6754], VilleTotal[ville=Londres, totalCadeaux=5931], VilleTotal[ville=Tokyo, totalCadeaux=5862], VilleTotal[ville=Lyon, totalCadeaux=5509], VilleTotal[ville=New York, totalCadeaux=5418], VilleTotal[ville=Dijon, totalCadeaux=5062], VilleTotal[ville=Pékin, totalCadeaux=4835], VilleTotal[ville=Marseille, totalCadeaux=4621], VilleTotal[ville=Berlin, totalCadeaux=4361], VilleTotal[ville=Los Angeles, totalCadeaux=4155]]
+3. Total cadeaux : 123189
+4. Hors fenêtre : 360 avance, 517 retard -> [HorsFenetre[numeroLigne=2, ville=Lyon, statut=RETARD], HorsFenetre[numeroLigne=4, ville=Lille, statut=AVANCE], HorsFenetre[numeroLigne=8, ville=Athènes, statut=RETARD], HorsFenetre[numeroLigne=31, ville=Dubaï, statut=AVANCE], HorsFenetre[numeroLigne=35, ville=Marseille, statut=RETARD]]
+5. Erreurs (47) : {CODE=14, CADEAUX=13, HORODATAGE=11, FORMAT=9} -> [ErreurLigne[numeroLigne=226, raison=HORODATAGE], ErreurLigne[numeroLigne=238, raison=CADEAUX], ErreurLigne[numeroLigne=271, raison=FORMAT], ErreurLigne[numeroLigne=295, raison=CADEAUX], ErreurLigne[numeroLigne=816, raison=HORODATAGE]]
+```
+
