@@ -86,4 +86,33 @@ public class TraineauxTest {
         assertEquals(1, rapport.nbErreurs());
         assertEquals(3, rapport.cinqPremieresErreurs().getFirst().numeroLigne());
     }
+
+    @Test
+    void should_be_ok_if_listeVideTop10EtEgaliteUtc() {
+        var vide = Traineau.genererRapport(List.of());
+        assertEquals(0, vide.nbLivraisons());
+        assertEquals(0, vide.totalCadeaux());
+        assertEquals(0, vide.nbErreurs());
+
+        var rapport = Traineau.genererRapport(List.of(
+                "horodatage;code;ville;cadeaux",
+                "2026-12-24T20:00:00Z;SLD-0001-A;Ville01;11",
+                "2026-12-24T21:00:00+01:00;SLD-0002-B;Ville02;10",
+                "2026-12-24T20:00:00Z;SLD-0003-C;Ville03;9",
+                "2026-12-24T20:00:00Z;SLD-0004-D;Ville04;8",
+                "2026-12-24T20:00:00Z;SLD-0005-E;Ville05;7",
+                "2026-12-24T20:00:00Z;SLD-0006-F;Ville06;6",
+                "2026-12-24T20:00:00Z;SLD-0007-G;Ville07;5",
+                "2026-12-24T20:00:00Z;SLD-0008-H;Ville08;4",
+                "2026-12-24T20:00:00Z;SLD-0009-I;Ville09;3",
+                "2026-12-24T20:00:00Z;SLD-0010-J;Ville10;2",
+                "2026-12-24T20:00:00Z;SLD-0011-K;Ville11;1"
+        ));
+
+        assertEquals(10, rapport.top10Villes().size());
+        assertEquals("Ville10", rapport.top10Villes().getLast().ville());
+        // Toutes les lignes ont le même instant UTC (20:00Z) : l'ordre du fichier (lignes 2, 3, 4...) est conservé
+        assertEquals(2, rapport.cinqPremieresLivraisons().get(0).numeroLigne());
+        assertEquals(3, rapport.cinqPremieresLivraisons().get(1).numeroLigne());
+    }
 }
