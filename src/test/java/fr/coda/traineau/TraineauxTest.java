@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import java.util.List;
 
 public class TraineauxTest {
     @Test
@@ -47,5 +48,22 @@ public class TraineauxTest {
         assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;douze");
         assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;");
         assertErreur(Erreur.CADEAUX, "2026-12-24T20:00:00Z;SLD-0001-A;Paris;99999999999999");
+    }
+
+    @Test
+    void regleR4_bornesFenetreUtc() {
+        var rapport = Traineau.genererRapport(List.of(
+                "horodatage;code;ville;cadeaux",
+                "2026-12-24T17:59:59Z;SLD-0001-A;Avance;1",
+                "2026-12-24T18:00:00Z;SLD-0001-A;DebutInclus;2",
+                "2026-12-25T00:00:00+06:00;SLD-0001-A;DebutViaFuseau;3",
+                "2026-12-25T05:59:59Z;SLD-0001-A;FinIncluse;4",
+                "2026-12-25T06:00:00Z;SLD-0001-A;FinExclue;5"
+        ));
+
+        assertEquals(3, rapport.nbLivraisons());
+        assertEquals(9, rapport.totalCadeaux());
+        assertEquals(1, rapport.nbAvance());
+        assertEquals(1, rapport.nbRetard());
     }
 }
