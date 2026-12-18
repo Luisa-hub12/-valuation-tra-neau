@@ -24,4 +24,15 @@ public class TraineauxTest {
         var err = assertInstanceOf(Result.Err.class, res);
         assertEquals(attendue, ((Modeles.ErreurLigne) err.erreur()).raison());
     }
+
+    @Test
+    void regleR2_codesValidesEtInvalides() {
+        assertInstanceOf(Result.Ok.class, Traineau.parserLigne(2, "2026-12-24T20:00:00Z;SLD-0000-Z;Paris;1"));
+
+        assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;sld-0042-a;Paris;1");
+        assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;SLD-42-A;Paris;1");
+        assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;SLD-0042-AB;Paris;1");
+        assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;ABC-0042-A;Paris;1");
+        assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;;Paris;1");
+    }
 }
