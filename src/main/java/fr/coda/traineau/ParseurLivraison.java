@@ -18,24 +18,28 @@ public class ParseurLivraison {
     public static Result<Livraison, ErreurLigne> parserLigne(int numeroLigne, String ligne) {
         String[] champs = ligne.split(";", -1);
         if (champs.length != 4) {
-            return new Result.Err<>(new ErreurLigne(numeroLigne, Erreur.FORMAT));
+            return erreur(numeroLigne, Erreur.FORMAT);
         }
 
         Optional<Instant> instant = parserHorodatage(champs[0]);
         if (instant.isEmpty()) {
-            return new Result.Err<>(new ErreurLigne(numeroLigne, Erreur.HORODATAGE));
+            return erreur(numeroLigne, Erreur.HORODATAGE);
         }
 
         if (!REGEX_CODE.matcher(champs[1]).matches()) {
-            return new Result.Err<>(new ErreurLigne(numeroLigne, Erreur.CODE));
+            return erreur(numeroLigne, Erreur.CODE);
         }
 
         Optional<Integer> cadeaux = parserCadeaux(champs[3]);
         if (cadeaux.isEmpty()) {
-            return new Result.Err<>(new ErreurLigne(numeroLigne, Erreur.CADEAUX));
+            return erreur(numeroLigne, Erreur.CADEAUX);
         }
 
         return new Result.Ok<>(new Livraison(numeroLigne, instant.get(), champs[1], champs[2], cadeaux.get()));
+    }
+
+    private static Result<Livraison, ErreurLigne> erreur(int numeroLigne, Erreur raison) {
+        return new Result.Err<>(new ErreurLigne(numeroLigne, raison));
     }
 
     static Optional<Instant> parserHorodatage(String texte) {
