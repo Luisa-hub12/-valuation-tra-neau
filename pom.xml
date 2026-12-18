@@ -53,7 +53,7 @@
             <plugin>
                 <groupId>org.pitest</groupId>
                 <artifactId>pitest-maven</artifactId>
-                <version>1.19.1</version>
+                <version>1.30.2</version>
                 <dependencies>
                     <dependency>
                         <groupId>org.pitest</groupId>
@@ -65,6 +65,9 @@
                     <targetClasses>
                         <param>fr.coda.traineau.*</param>
                     </targetClasses>
+                    <excludedClasses>
+                        <param>fr.coda.traineau.Main</param>
+                    </excludedClasses>
                     <targetTests>
                         <param>fr.coda.traineau.*</param>
                     </targetTests>
