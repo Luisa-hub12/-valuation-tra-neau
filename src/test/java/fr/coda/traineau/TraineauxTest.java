@@ -66,4 +66,24 @@ public class TraineauxTest {
         assertEquals(1, rapport.nbAvance());
         assertEquals(1, rapport.nbRetard());
     }
+
+    @Test
+    void regleR5_prioriteErreursEtNumeroLigne() {
+        assertErreur(Erreur.FORMAT, "trop;peu;champs");
+        assertErreur(Erreur.FORMAT, "a;b;c;d;e");
+
+        // Plusieurs erreurs sur la même ligne
+        assertErreur(Erreur.HORODATAGE, "invalide;mauvais_code;Paris;-5");
+        // Horodatage OK, code faux et cadeaux faux
+        assertErreur(Erreur.CODE, "2026-12-24T20:00:00Z;mauvais_code;Paris;-5");
+
+        // Les lignes vides comptent dans les numéros de ligne
+        var rapport = Traineau.genererRapport(List.of(
+                "horodatage;code;ville;cadeaux",
+                "",
+                "ligne_invalide"
+        ));
+        assertEquals(1, rapport.nbErreurs());
+        assertEquals(3, rapport.cinqPremieresErreurs().getFirst().numeroLigne());
+    }
 }
