@@ -59,7 +59,10 @@ public class ParseurLivraison {
         }
         try {
             int valeur = Integer.parseInt(texte);
-            return valeur > 0 ? Optional.of(valeur) : Optional.empty();
+            if (valeur <= 0) {
+                return Optional.empty();
+            }
+            return Optional.of(valeur);
         } catch (NumberFormatException e) {
             return Optional.empty();
         }
